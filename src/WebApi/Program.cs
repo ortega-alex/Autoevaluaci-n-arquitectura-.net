@@ -23,6 +23,10 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwaggerUI(option =>
+    {
+        option.SwaggerEndpoint("/openapi/v1.json", "Cloud Resource Management System");
+    });
 }
 
 app.UseHttpsRedirection();
