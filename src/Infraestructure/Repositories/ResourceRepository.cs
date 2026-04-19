@@ -1,7 +1,8 @@
 using Domain.Entities;
-using Domain.Interfaces;
+// using Domain.Interfaces;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Application.Interfaces;
 
 namespace Infrastructure.Repositories;
 
