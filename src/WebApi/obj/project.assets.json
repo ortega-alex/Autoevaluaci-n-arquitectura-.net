@@ -36,6 +36,43 @@
             "related": ".pdb;.xml"
           }
         }
+      },
+      "Aplication/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Domain": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Aplication.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Aplication.dll": {}
+        }
+      },
+      "Domain/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/Domain.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Domain.dll": {}
+        }
+      },
+      "Infraestructure/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Aplication": "1.0.0",
+          "Domain": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Infraestructure.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Infraestructure.dll": {}
+        }
       }
     }
   },
@@ -75,10 +112,28 @@
         "microsoft.openapi.2.0.0.nupkg.sha512",
         "microsoft.openapi.nuspec"
       ]
+    },
+    "Aplication/1.0.0": {
+      "type": "project",
+      "path": "../Aplication/Aplication.csproj",
+      "msbuildProject": "../Aplication/Aplication.csproj"
+    },
+    "Domain/1.0.0": {
+      "type": "project",
+      "path": "../Domain/Domain.csproj",
+      "msbuildProject": "../Domain/Domain.csproj"
+    },
+    "Infraestructure/1.0.0": {
+      "type": "project",
+      "path": "../Infraestructure/Infraestructure.csproj",
+      "msbuildProject": "../Infraestructure/Infraestructure.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net10.0": [
+      "Aplication >= 1.0.0",
+      "Domain >= 1.0.0",
+      "Infraestructure >= 1.0.0",
       "Microsoft.AspNetCore.OpenApi >= 10.0.4"
     ]
   },
@@ -116,7 +171,17 @@
       "frameworks": {
         "net10.0": {
           "targetAlias": "net10.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "E:\\Documentos\\desarrollo\\CSharp\\Autoevaluación\\src\\Aplication\\Aplication.csproj": {
+              "projectPath": "E:\\Documentos\\desarrollo\\CSharp\\Autoevaluación\\src\\Aplication\\Aplication.csproj"
+            },
+            "E:\\Documentos\\desarrollo\\CSharp\\Autoevaluación\\src\\Domain\\Domain.csproj": {
+              "projectPath": "E:\\Documentos\\desarrollo\\CSharp\\Autoevaluación\\src\\Domain\\Domain.csproj"
+            },
+            "E:\\Documentos\\desarrollo\\CSharp\\Autoevaluación\\src\\Infraestructure\\Infraestructure.csproj": {
+              "projectPath": "E:\\Documentos\\desarrollo\\CSharp\\Autoevaluación\\src\\Infraestructure\\Infraestructure.csproj"
+            }
+          }
         }
       },
       "warningProperties": {

@@ -50,3 +50,30 @@ establecer como proyecto de inicio
 dotnet sln [name].sln
 ``` 
 
+ejecutar proyecto
+```bash
+dotnet run
+```
+[nota] el comando funciona solo en proyecto que contengar un archivo Program.cs por ende se tiene que ejecutar en la ruta del proyecto o utilizar el tag --project [path]
+
+ej:
+```bash
+dotnet run --project [path]
+```
+
+instalacion de paquetes
+```bash
+dotnet add package [package]
+```
+
+ej: 
+```bash
+dotnet add package Microsoft.EntityFrameworkCore.SqlServer
+dotnet add package Microsoft.EntityFrameworkCore.Design
+dotnet add package Swashbuckle.AspNetCore
+```
+
+listar paquetes instalados
+```bash
+dotnet list package
+```
