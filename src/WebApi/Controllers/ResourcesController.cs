@@ -8,18 +8,18 @@ namespace WebApi.Controllers;
 [Route("api/[controller]")]
 public class ResourcesController : ControllerBase
 {
-    private readonly IResourceService _resourceService;
+    private readonly IResourceService _service;
 
     public ResourcesController(IResourceService resourceService)
     {
-        _resourceService = resourceService;
+        _service = resourceService;
     }
 
     [HttpPost("virtual-machines")]
     public async Task<ActionResult<ResourceResponseDto>> CreateVirtualMachine(
         [FromBody] VirtualMachineRequestDto dto)
     {
-        var result = await _resourceService.CreateVirtualMachineAsync(dto);
+        var result = await _service.CreateVirtualMachineAsync(dto);
         return CreatedAtAction(nameof(GetAllResources), new { id = result.Id }, result);
     }
 
@@ -27,14 +27,14 @@ public class ResourcesController : ControllerBase
     public async Task<ActionResult<ResourceResponseDto>> CreateManagedDatabase(
         [FromBody] DatabaseRequestDto dto)
     {
-        var result = await _resourceService.CreateManagedDatabaseAsync(dto);
+        var result = await _service.CreateManagedDatabaseAsync(dto);
         return CreatedAtAction(nameof(GetAllResources), new { id = result.Id }, result);
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<ResourceResponseDto>>> GetAllResources()
     {
-        var resources = await _resourceService.GetAllResourcesAsync();
+        var resources = await _service.GetAllResourcesAsync();
         return Ok(resources);
     }
 }
